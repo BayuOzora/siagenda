@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-red: #C0392B;
+  --color-red-lt: #FAE9E7;
+  --color-blue: #4E9EE0;
+  --color-blue-dk: #357ABD;
+  --color-blue-lt: #EAF4FD;
+  --color-green: #1A7A4A;
+  --color-green-lt: #E6F4ED;
+  --color-amber: #F59E0B;
+  --color-amber-lt: #FEF3C7;
+  --color-bg: #F5F6FA;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E5EE;
+  --color-text: #1A1D2E;
+  --color-muted: #6B7280;
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 10px; }
+
+/* Badge styles */
+.badge-penting { background: var(--color-red-lt); color: var(--color-red); }
+.badge-biasa { background: var(--color-blue-lt); color: var(--color-blue); }
+.badge-konsultasi { background: var(--color-amber-lt); color: #B45309; }
+.badge-kunjungan { background: var(--color-green-lt); color: var(--color-green); }
+.badge-disetujui { background: var(--color-green-lt); color: var(--color-green); }
+.badge-ditolak { background: var(--color-red-lt); color: var(--color-red); }
+.badge-multihari { background: #F3E8FF; color: #7C3AED; }
+
+/* Animations */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(80px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-card-in {
+  animation: cardIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
